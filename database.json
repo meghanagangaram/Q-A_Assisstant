@@ -1,0 +1,44 @@
+[
+  {
+    "id": "fb-001",
+    "question": "How do partner referrals work?",
+    "answer": "Partner referrals allow agencies and marketing partners to refer high-value leads to our enterprise sales team. When a referred lead successfully signs an annual contract, the referring partner receives a 15% revenue share for the first 12 months. All referrals must be registered through the Partner Portal *prior* to the lead's first contact with our team to qualify for the commission.",
+    "tags": ["partner referrals", "partnerships", "agency", "lead referral", "revenue share", "commission"],
+    "timestamp": "2026-05-15T10:00:00Z"
+  },
+  {
+    "id": "fb-002",
+    "question": "What is the commission rate for affiliate links?",
+    "answer": "Our standard affiliate program offers a flat 10% lifetime commission on all subscription sales generated through your unique affiliate link. Payouts are processed monthly via PayPal or bank transfer once your accumulated balance reaches a minimum threshold of $50.",
+    "tags": ["affiliate", "commission", "payouts", "marketing", "affiliate link"],
+    "timestamp": "2026-05-18T14:30:00Z"
+  },
+  {
+    "id": "fb-003",
+    "question": "How do I update my billing information or payment method?",
+    "answer": "You can easily update your billing details by navigating to Settings > Billing & Invoices inside your personal dashboard. From there, you can add or remove credit cards, connect a PayPal account, or download past invoices. We accept all major credit cards, PayPal, and bank transfers (for enterprise tiers).",
+    "tags": ["billing", "payment", "settings", "invoice", "credit card", "payment method"],
+    "timestamp": "2026-05-20T09:15:00Z"
+  },
+  {
+    "id": "fb-004",
+    "question": "Is there an enterprise SLA and uptime guarantee?",
+    "answer": "Yes, our Enterprise Plan includes a 99.9% service uptime SLA guarantee backed by financial credits if breached. Additionally, enterprise clients receive dedicated 24/7 priority support via Slack and phone with a guaranteed 1-hour response time for critical issues.",
+    "tags": ["enterprise", "SLA", "uptime", "support", "guarantee", "slack"],
+    "timestamp": "2026-05-22T16:45:00Z"
+  },
+  {
+    "id": "fb-005",
+    "question": "Do you offer a free trial of the Pro Plan?",
+    "answer": "Absolutely! We offer a fully-featured 14-day free trial of our Pro Plan. No credit card is required to sign up. You will have full access to advanced features, including team workspaces and API access, though there is a daily rate limit of 50 API requests during the trial period.",
+    "tags": ["free trial", "pricing", "sign up", "pro plan", "trial", "features"],
+    "timestamp": "2026-05-25T11:00:00Z"
+  },
+  {
+    "id": "fb-006",
+    "question": "How can I request custom features or product improvements?",
+    "answer": "We love hearing user feedback! You can submit feature requests or product suggestions directly by clicking 'Request Feature' in the dashboard sidebar, or by emailing our product team at product@company.com. Upvoted community features are frequently included in our bi-weekly updates.",
+    "tags": ["feedback", "feature request", "product improvements", "suggestions"],
+    "timestamp": "2026-05-26T08:20:00Z"
+  }
+]

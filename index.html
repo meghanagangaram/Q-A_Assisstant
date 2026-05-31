@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Intelligent Q&A Assistant powered by a Feedback Database — ask questions and get instant, synthesized answers." />
+  <title>Q&A Assistant — Feedback Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Animated Background -->
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Q&A Assistant</span>
+          <span class="brand-sub">Feedback Intelligence</span>
+        </div>
+      </div>
+      <nav class="header-tabs">
+        <button class="tab-btn active" id="tab-chat" data-tab="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          Chat
+        </button>
+        <button class="tab-btn" id="tab-db" data-tab="database">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          Database
+        </button>
+      </nav>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        <span id="db-count">6 entries</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- CHAT TAB -->
+      <section class="tab-panel active" id="panel-chat">
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <!-- Welcome message -->
+            <div class="message message-bot">
+              <div class="message-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div class="message-bubble">
+                <p>Hello! I'm your Q&A Assistant. Ask me anything — I'll search our Feedback Database across questions and tags to find the best answer for you.</p>
+                <div class="message-suggestions">
+                  <span class="suggestion-chip" data-q="How do partner referrals work?">Partner referrals</span>
+                  <span class="suggestion-chip" data-q="What is the commission rate for affiliate links?">Affiliate commission</span>
+                  <span class="suggestion-chip" data-q="Do you offer a free trial?">Free trial</span>
+                  <span class="suggestion-chip" data-q="How do I update billing information?">Billing info</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="search-terms-display" id="search-terms-display"></div>
+            <div class="chat-input-row">
+              <div class="input-wrapper">
+                <textarea
+                  id="chat-input"
+                  placeholder="Ask a question about our products, billing, partnerships..."
+                  rows="1"
+                  autocomplete="off"
+                ></textarea>
+              </div>
+              <button class="send-btn" id="send-btn" aria-label="Send question">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATABASE TAB -->
+      <section class="tab-panel" id="panel-database">
+        <div class="db-container">
+          <div class="db-toolbar">
+            <div class="db-search-wrap">
+              <svg class="db-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="db-search" placeholder="Filter entries by keyword or tag…" />
+            </div>
+            <button class="add-entry-btn" id="add-entry-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Add Entry
+            </button>
+          </div>
+
+          <div class="db-grid" id="db-grid">
+            <!-- cards rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Add Entry Modal -->
+        <div class="modal-overlay" id="modal-overlay">
+          <div class="modal" id="add-entry-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+              <h2 id="modal-title">Add New Feedback Entry</h2>
+              <button class="modal-close" id="modal-close" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="form-group">
+                <label for="new-question">Question</label>
+                <input type="text" id="new-question" placeholder="e.g. How does the referral program work?" />
+              </div>
+              <div class="form-group">
+                <label for="new-answer">Answer</label>
+                <textarea id="new-answer" rows="4" placeholder="Provide a clear, concise answer…"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="new-tags">Tags (comma-separated)</label>
+                <input type="text" id="new-tags" placeholder="e.g. referrals, partnerships, agency" />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-cancel" id="modal-cancel">Cancel</button>
+              <button class="btn-save" id="modal-save">Save Entry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
